@@ -1,0 +1,6 @@
+{
+  "name": "PawTag",
+  "description": "Share your fursona profile, photos, and Telegram or Discord links, and collect tagged fursonas with NFC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,241 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTraitList(listVal) {
+      return listVal is list &&
+        listVal.size() <= 6 &&
+        (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 24));
+    }
+
+    function isValidImageUrl(url) {
+      return url is string &&
+        url.size() <= 300 &&
+        (url.size() == 0 || url.matches('^https://[^\\s@]+\\.[^\\s]+$'));
+    }
+
+    function isValidImageUrlList(listVal) {
+      return listVal is list &&
+        listVal.size() <= 4 &&
+        (listVal.size() < 1 || (listVal[0] is string && listVal[0].size() > 0 && isValidImageUrl(listVal[0]))) &&
+        (listVal.size() < 2 || (listVal[1] is string && listVal[1].size() > 0 && isValidImageUrl(listVal[1]))) &&
+        (listVal.size() < 3 || (listVal[2] is string && listVal[2].size() > 0 && isValidImageUrl(listVal[2]))) &&
+        (listVal.size() < 4 || (listVal[3] is string && listVal[3].size() > 0 && isValidImageUrl(listVal[3])));
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidCloudFursona(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 40 &&
+        data.species is string && data.species.size() >= 1 && data.species.size() <= 36 &&
+        data.pronouns is string && data.pronouns.size() <= 24 &&
+        data.tagline is string && data.tagline.size() <= 90 &&
+        data.bio is string && data.bio.size() <= 260 &&
+        isValidTraitList(data.traits) &&
+        data.telegramLink is string && data.telegramLink.size() <= 80 &&
+        data.discordLink is string && data.discordLink.size() <= 80 &&
+        data.accentColorKey is string && data.accentColorKey.size() >= 1 && data.accentColorKey.size() <= 24 &&
+        (!('avatarUrl' in data) || isValidImageUrl(data.avatarUrl)) &&
+        (!('refImageUrls' in data) || isValidImageUrlList(data.refImageUrls)) &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCloudTaggedFursona(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 40 &&
+        data.species is string && data.species.size() >= 1 && data.species.size() <= 36 &&
+        data.pronouns is string && data.pronouns.size() <= 24 &&
+        data.tagline is string && data.tagline.size() <= 90 &&
+        data.bio is string && data.bio.size() <= 320 &&
+        isValidTraitList(data.traits) &&
+        data.telegramLink is string && data.telegramLink.size() <= 80 &&
+        data.discordLink is string && data.discordLink.size() <= 80 &&
+        data.accentColorKey is string && data.accentColorKey.size() >= 1 && data.accentColorKey.size() <= 24 &&
+        (!('avatarUrl' in data) || isValidImageUrl(data.avatarUrl)) &&
+        (!('refImageUrls' in data) || isValidImageUrlList(data.refImageUrls)) &&
+        data.meetNote is string && data.meetNote.size() <= 300 &&
+        data.sourceMethod is string && data.sourceMethod in ['NFC_TAG', 'NFC_PHONE', 'LINK_IMPORT'] &&
+        data.favorite is bool &&
+        data.tagCount is int && data.tagCount >= 1 && data.tagCount <= 10000 &&
+        data.firstTaggedAt is timestamp &&
+        data.lastTaggedAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPublicBadge(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 40 &&
+        data.species is string && data.species.size() >= 1 && data.species.size() <= 36 &&
+        data.pronouns is string && data.pronouns.size() <= 24 &&
+        data.tagline is string && data.tagline.size() <= 90 &&
+        data.bio is string && data.bio.size() <= 260 &&
+        isValidTraitList(data.traits) &&
+        data.telegramLink is string && data.telegramLink.size() <= 80 &&
+        data.discordLink is string && data.discordLink.size() <= 80 &&
+        data.accentColorKey is string && data.accentColorKey.size() >= 1 && data.accentColorKey.size() <= 24 &&
+        (!('avatarUrl' in data) || isValidImageUrl(data.avatarUrl)) &&
+        (!('refImageUrls' in data) || isValidImageUrlList(data.refImageUrls)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection 1: User-Owned Fursonas ---
+    match /users/{userId}/fursonas/{fursonaId} {
+      allow get: if isOwner(userId) && isValidId(fursonaId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(fursonaId) &&
+        incoming().keys().hasAll([
+          'userId', 'name', 'species', 'pronouns', 'tagline', 'bio',
+          'traits', 'telegramLink', 'discordLink', 'accentColorKey',
+          'active', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'name', 'species', 'pronouns', 'tagline', 'bio',
+          'traits', 'telegramLink', 'discordLink', 'accentColorKey',
+          'avatarUrl', 'refImageUrls',
+          'active', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().userId == request.auth.uid &&
+        isValidCloudFursona(incoming()) &&
+        incoming().createdAt <= request.time &&
+        incoming().updatedAt <= request.time;
+
+      allow update: if isOwner(userId) &&
+        isValidId(fursonaId) &&
+        isValidCloudFursona(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt <= request.time && (
+          // Action: Edit full fursona profile
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'species', 'pronouns', 'tagline', 'bio', 'traits',
+            'telegramLink', 'discordLink', 'accentColorKey',
+            'avatarUrl', 'refImageUrls', 'active', 'updatedAt'
+          ]) ||
+          // Action: Toggle active NFC badge flag
+          incoming().diff(existing()).affectedKeys().hasOnly(['active', 'updatedAt'])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(fursonaId);
+    }
+
+    // --- Collection 2: User-Owned NFC Tagged Collection ---
+    match /users/{userId}/tagged/{taggedId} {
+      allow get: if isOwner(userId) && isValidId(taggedId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(taggedId) &&
+        incoming().keys().hasAll([
+          'userId', 'name', 'species', 'pronouns', 'tagline', 'bio',
+          'traits', 'telegramLink', 'discordLink', 'accentColorKey',
+          'meetNote', 'sourceMethod', 'favorite', 'tagCount',
+          'firstTaggedAt', 'lastTaggedAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'name', 'species', 'pronouns', 'tagline', 'bio',
+          'traits', 'telegramLink', 'discordLink', 'accentColorKey',
+          'avatarUrl', 'refImageUrls',
+          'meetNote', 'sourceMethod', 'favorite', 'tagCount',
+          'firstTaggedAt', 'lastTaggedAt', 'updatedAt'
+        ]) &&
+        incoming().userId == request.auth.uid &&
+        isValidCloudTaggedFursona(incoming()) &&
+        incoming().firstTaggedAt <= request.time &&
+        incoming().lastTaggedAt <= request.time &&
+        incoming().updatedAt <= request.time;
+
+      allow update: if isOwner(userId) &&
+        isValidId(taggedId) &&
+        isValidCloudTaggedFursona(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().firstTaggedAt == existing().firstTaggedAt &&
+        incoming().updatedAt <= request.time && (
+          // Action: Re-tag friend via NFC or link
+          (incoming().lastTaggedAt <= request.time &&
+            incoming().tagCount >= existing().tagCount &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'species', 'pronouns', 'tagline', 'bio', 'traits',
+              'telegramLink', 'discordLink', 'accentColorKey',
+              'avatarUrl', 'refImageUrls', 'sourceMethod',
+              'tagCount', 'lastTaggedAt', 'updatedAt'
+            ])) ||
+          // Action: Toggle favorite star
+          incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+          // Action: Update personal meeting note
+          incoming().diff(existing()).affectedKeys().hasOnly(['meetNote', 'updatedAt'])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(taggedId);
+    }
+
+    // --- Collection 3: Shareable Public Badges (non-PII, exact-ID lookup on NFC tap) ---
+    match /public_badges/{badgeId} {
+      allow get: if isSignedIn() && isValidId(badgeId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isSignedIn() &&
+        isValidId(badgeId) &&
+        incoming().keys().hasAll([
+          'ownerId', 'name', 'species', 'pronouns', 'tagline', 'bio',
+          'traits', 'telegramLink', 'discordLink', 'accentColorKey',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'ownerId', 'name', 'species', 'pronouns', 'tagline', 'bio',
+          'traits', 'telegramLink', 'discordLink', 'accentColorKey',
+          'avatarUrl', 'refImageUrls',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().ownerId == request.auth.uid &&
+        isValidPublicBadge(incoming()) &&
+        incoming().createdAt <= request.time &&
+        incoming().updatedAt <= request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(badgeId) &&
+        isValidPublicBadge(incoming()) &&
+        existing().ownerId == request.auth.uid &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt <= request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'species', 'pronouns', 'tagline', 'bio', 'traits',
+          'telegramLink', 'discordLink', 'accentColorKey',
+          'avatarUrl', 'refImageUrls', 'updatedAt'
+        ]);
+
+      allow delete: if isSignedIn() && isValidId(badgeId) && existing().ownerId == request.auth.uid;
+    }
+  }
+}

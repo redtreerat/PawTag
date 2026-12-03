@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "CloudFursona": {
+      "title": "CloudFursona",
+      "description": "A user's own fursona badge card stored in Firestore under their account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "Fursona display name (1-40 chars)."
+        },
+        "species": {
+          "type": "string",
+          "description": "Fursona species (1-36 chars)."
+        },
+        "pronouns": {
+          "type": "string",
+          "description": "Optional pronouns (0-24 chars)."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short convention badge tagline (0-90 chars)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Fursona bio and lore (0-260 chars)."
+        },
+        "traits": {
+          "type": "array",
+          "description": "Up to 6 personality or convention traits."
+        },
+        "telegramLink": {
+          "type": "string",
+          "description": "Telegram handle or https://t.me link (0-80 chars)."
+        },
+        "discordLink": {
+          "type": "string",
+          "description": "Discord username or invite link (0-80 chars)."
+        },
+        "accentColorKey": {
+          "type": "string",
+          "description": "Preset badge accent color key (1-24 chars)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional public HTTPS image URL for the profile picture shared over NFC (0-300 chars)."
+        },
+        "refImageUrls": {
+          "type": "array",
+          "description": "Up to 4 public HTTPS reference sheet image URLs shared over NFC."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this fursona is the active NFC badge."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "species",
+        "pronouns",
+        "tagline",
+        "bio",
+        "traits",
+        "telegramLink",
+        "discordLink",
+        "accentColorKey",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudTaggedFursona": {
+      "title": "CloudTaggedFursona",
+      "description": "Another user's fursona card tagged via NFC or PawTag link and saved in the user's cloud collection.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the collector."
+        },
+        "name": {
+          "type": "string",
+          "description": "Tagged fursona name (1-40 chars)."
+        },
+        "species": {
+          "type": "string",
+          "description": "Tagged fursona species (1-36 chars)."
+        },
+        "pronouns": {
+          "type": "string",
+          "description": "Tagged fursona pronouns (0-24 chars)."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Tagged fursona tagline (0-90 chars)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Tagged fursona bio (0-320 chars)."
+        },
+        "traits": {
+          "type": "array",
+          "description": "Up to 6 traits from the tagged fursona."
+        },
+        "telegramLink": {
+          "type": "string",
+          "description": "Tagged fursona Telegram handle/link (0-80 chars)."
+        },
+        "discordLink": {
+          "type": "string",
+          "description": "Tagged fursona Discord handle/link (0-80 chars)."
+        },
+        "accentColorKey": {
+          "type": "string",
+          "description": "Badge accent preset key (1-24 chars)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional public HTTPS image URL received via NFC tap (0-300 chars)."
+        },
+        "refImageUrls": {
+          "type": "array",
+          "description": "Up to 4 public HTTPS reference image URLs received via NFC tap."
+        },
+        "meetNote": {
+          "type": "string",
+          "description": "Collector's personal convention or meeting note (0-300 chars)."
+        },
+        "sourceMethod": {
+          "type": "string",
+          "enum": ["NFC_TAG", "NFC_PHONE", "LINK_IMPORT"],
+          "description": "How this fursona was tagged."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the collector favorited this tagged fursona."
+        },
+        "tagCount": {
+          "type": "integer",
+          "description": "Number of times this fursona was tagged (1-10000)."
+        },
+        "firstTaggedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first tag written with FieldValue.serverTimestamp()."
+        },
+        "lastTaggedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest tag written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "species",
+        "pronouns",
+        "tagline",
+        "bio",
+        "traits",
+        "telegramLink",
+        "discordLink",
+        "accentColorKey",
+        "meetNote",
+        "sourceMethod",
+        "favorite",
+        "tagCount",
+        "firstTaggedAt",
+        "lastTaggedAt",
+        "updatedAt"
+      ]
+    },
+    "PublicBadge": {
+      "title": "PublicBadge",
+      "description": "Shareable non-PII fursona card looked up by exact badgeId when tapped over NFC.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the badge owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "Fursona display name (1-40 chars)."
+        },
+        "species": {
+          "type": "string",
+          "description": "Fursona species (1-36 chars)."
+        },
+        "pronouns": {
+          "type": "string",
+          "description": "Pronouns (0-24 chars)."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Tagline (0-90 chars)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Bio (0-260 chars)."
+        },
+        "traits": {
+          "type": "array",
+          "description": "Up to 6 traits."
+        },
+        "telegramLink": {
+          "type": "string",
+          "description": "Telegram link or handle (0-80 chars)."
+        },
+        "discordLink": {
+          "type": "string",
+          "description": "Discord link or username (0-80 chars)."
+        },
+        "accentColorKey": {
+          "type": "string",
+          "description": "Badge accent preset key (1-24 chars)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional public HTTPS image URL for the badge avatar (0-300 chars)."
+        },
+        "refImageUrls": {
+          "type": "array",
+          "description": "Up to 4 public HTTPS reference image URLs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "species",
+        "pronouns",
+        "tagline",
+        "bio",
+        "traits",
+        "telegramLink",
+        "discordLink",
+        "accentColorKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/fursonas/{fursonaId}": {
+      "schema": { "$ref": "#/entities/CloudFursona" },
+      "description": "Private user-owned fursona badge cards."
+    },
+    "/users/{userId}/tagged/{taggedId}": {
+      "schema": { "$ref": "#/entities/CloudTaggedFursona" },
+      "description": "User-owned collection of NFC-tagged fursonas."
+    },
+    "/public_badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/PublicBadge" },
+      "description": "Non-PII shareable fursona cards resolvable by exact badgeId on NFC tap."
+    }
+  }
+}

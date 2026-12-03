@@ -1,0 +1,170 @@
+<resources>
+    <string name="app_name">PawTag</string>
+
+    <!-- NFC HCE Service -->
+    <string name="nfc_hce_service_desc">PawTag Fursona Badge Broadcast</string>
+    <string name="nfc_hce_aid_group_desc">PawTag NFC Badge Exchange</string>
+
+    <!-- Navigation -->
+    <string name="nav_my_sona">My Sona</string>
+    <string name="nav_nfc_tag">NFC Tag</string>
+    <string name="nav_collection">Collection</string>
+
+    <!-- My Sona Screen -->
+    <string name="my_sona_title">My Fursona</string>
+    <string name="my_sona_empty_title">Craft Your Fursona Badge</string>
+    <string name="my_sona_empty_subtitle">Upload ref photos, add your Telegram or Discord, and share your fursona with a single NFC tap.</string>
+    <string name="action_create_sona">Create Fursona Card</string>
+    <string name="action_new_sona">New Sona</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save Card</string>
+    <string name="section_gallery">Photos &amp; Ref Sheets</string>
+    <string name="action_add_photos">Add Photos</string>
+    <string name="gallery_empty_hint">Upload portraits, fursuit photos, or ref sheets using Android Photo Picker.</string>
+    <string name="action_set_as_avatar">Set as Avatar</string>
+    <string name="action_remove_photo">Remove Photo</string>
+    <string name="action_share_nfc">Tap via NFC</string>
+    <string name="action_write_tag">Write NFC Tag</string>
+    <string name="action_share_link">Share Link</string>
+    <string name="badge_active">Active Badge</string>
+    <string name="badge_set_active">Use for NFC</string>
+
+    <!-- Social Links -->
+    <string name="label_telegram">Telegram</string>
+    <string name="label_discord">Discord</string>
+    <string name="action_open_telegram">Open Telegram</string>
+    <string name="action_open_discord">Open Discord</string>
+    <string name="action_copy_handle">Copy Handle</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+
+    <!-- Edit Sona Screen -->
+    <string name="edit_sona_create_title">Create Fursona</string>
+    <string name="edit_sona_edit_title">Edit Fursona</string>
+    <string name="action_change_avatar">Upload Avatar Photo</string>
+    <string name="field_name_label">Fursona Name *</string>
+    <string name="field_name_placeholder">e.g. Ember, Koda, Lyra</string>
+    <string name="field_species_label">Species *</string>
+    <string name="field_species_placeholder">e.g. Red Fox, Dutch Angel Dragon</string>
+    <string name="field_pronouns_label">Pronouns</string>
+    <string name="field_pronouns_placeholder">e.g. he/him, she/they, any</string>
+    <string name="field_tagline_label">Badge Tagline</string>
+    <string name="field_tagline_placeholder">e.g. Always down for fursuit hugs!</string>
+    <string name="field_bio_label">About Your Fursona</string>
+    <string name="field_bio_placeholder">Lore, interests, art style, favorite cons...</string>
+    <string name="field_telegram_label">Telegram Handle or Link</string>
+    <string name="field_telegram_placeholder">@username or https://t.me/username</string>
+    <string name="field_discord_label">Discord Username or Invite Link</string>
+    <string name="field_discord_placeholder">username or https://discord.gg/...</string>
+    <string name="field_traits_label">Traits &amp; Con Badges</string>
+    <string name="field_custom_trait_placeholder">Add custom trait</string>
+    <string name="field_accent_label">Badge Accent Color</string>
+    <string name="field_avatar_url_label">Profile Picture Link (NFC)</string>
+    <string name="field_avatar_url_placeholder">https://example.com/my-fursona.png</string>
+    <string name="field_avatar_url_helper">Direct HTTPS image link shared over NFC so friends automatically download your profile picture.</string>
+    <string name="section_ref_image_links">Reference Picture Links (NFC)</string>
+    <string name="field_ref_url_placeholder">https://example.com/ref-sheet.jpg</string>
+    <string name="action_add_image_link">Add Link</string>
+    <string name="error_invalid_image_url">Enter a valid public https:// image link (max 300 characters).</string>
+    <string name="error_name_required">Please enter your fursona name.</string>
+    <string name="error_species_required">Please enter a species.</string>
+
+    <!-- NFC Hub Screen -->
+    <string name="nfc_title">NFC Tagging</string>
+    <string name="nfc_mode_scan">Scan / Tag</string>
+    <string name="nfc_mode_broadcast">Share Phone</string>
+    <string name="nfc_mode_write">Write Tag</string>
+    <string name="nfc_status_ready">NFC Ready</string>
+    <string name="nfc_status_disabled">NFC is Turned Off</string>
+    <string name="nfc_status_disabled_desc">Enable NFC in system settings to tag fursonas by tapping phones or badges.</string>
+    <string name="action_open_nfc_settings">Open NFC Settings</string>
+    <string name="nfc_status_unavailable">No NFC Hardware Detected</string>
+    <string name="nfc_status_unavailable_desc">This device does not support NFC. You can still build your fursona card and exchange PawTag links below.</string>
+    <string name="nfc_scan_headline">Ready to Tag a Fursona</string>
+    <string name="nfc_scan_subtext">Hold the back of your phone steady against a friend\'s phone (in Share Phone mode) or a PawTag NFC badge for ~1 second.</string>
+    <string name="nfc_broadcast_headline">Broadcasting Your Badge</string>
+    <string name="nfc_broadcast_subtext">Have your friend open PawTag Scan / Tag mode and hold the back of their phone steady against yours.</string>
+    <string name="nfc_broadcast_no_sona">Create your fursona card first to broadcast over NFC.</string>
+    <string name="nfc_write_headline">Hold Blank NFC Tag Near Phone</string>
+    <string name="nfc_write_subtext">Tap an NTAG213, NTAG215, or NTAG216 sticker, badge, or collar tag to program your active fursona.</string>
+    <string name="nfc_compact_toggle_title">Compact Tag Mode</string>
+    <string name="nfc_compact_toggle_desc">Omit long bio and extra ref links to fit smaller 144-byte NTAG213 stickers.</string>
+    <string name="nfc_link_exchange_title">Backup Link Exchange</string>
+    <string name="nfc_link_exchange_desc">Paste a pawtag:// link from a friend or share yours when NFC is out of reach.</string>
+    <string name="action_import_link">Import Link</string>
+    <string name="field_import_link_placeholder">Paste pawtag://sona?... link</string>
+
+    <!-- Collection Screen -->
+    <string name="collection_title">Tagged Collection</string>
+    <string name="collection_search_placeholder">Search name, species, handles, notes...</string>
+    <string name="collection_filter_all">All</string>
+    <string name="collection_filter_favorites">Favorites</string>
+    <string name="collection_empty_title">No Tagged Fursonas Yet</string>
+    <string name="collection_empty_subtitle">Tap phones or NFC fursuit badges with friends to grow your convention collection.</string>
+    <string name="collection_no_matches">No tagged fursonas match your search.</string>
+    <string name="action_go_to_nfc">Open NFC Tagger</string>
+    <string name="stat_tagged">Tagged</string>
+    <string name="stat_species">Species</string>
+    <string name="stat_favorites">Favorites</string>
+
+    <!-- Tagged Detail Screen -->
+    <string name="tagged_detail_title">Tagged Fursona</string>
+    <string name="section_social_links">Connect</string>
+    <string name="section_meet_notes">Where We Met &amp; Notes</string>
+    <string name="field_meet_notes_placeholder">Add a memory, con name, or fursuit note...</string>
+    <string name="action_save_note">Save Note</string>
+    <string name="action_attach_photo">Attach Photo of Them</string>
+    <string name="action_change_photo">Change Photo</string>
+    <string name="section_tagged_ref_pictures">Reference Pictures</string>
+    <string name="tagged_ref_pictures_subtitle">Downloaded from the NFC profile link</string>
+    <string name="confirm_delete_tagged_title">Remove from Collection?</string>
+    <string name="confirm_delete_tagged_body">This will remove %1$s from your tagged fursonas collection.</string>
+    <string name="confirm_delete_sona_title">Delete Fursona Card?</string>
+    <string name="confirm_delete_sona_body">This will permanently remove %1$s and its uploaded photos from this device.</string>
+
+    <!-- Celebration Dialog -->
+    <string name="tagged_celebration_title">Fursona Tagged!</string>
+    <string name="tagged_celebration_again">Re-Tagged Friend!</string>
+    <string name="action_view_in_collection">View Full Profile</string>
+    <string name="action_keep_tagging">Keep Tagging</string>
+
+    <!-- Local Mode & Optional Cloud Sync -->
+    <string name="auth_title">Optional Cloud Sync</string>
+    <string name="auth_subtitle">PawTag works completely offline on this device. Sign in with Google only if you want to back up and sync your fursonas and NFC tags to Firebase.</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_cloud_sync">Cloud Sync</string>
+    <string name="action_not_now">Not Now</string>
+    <string name="confirm_sign_out_title">Switch to Local Mode?</string>
+    <string name="confirm_sign_out_body">You will sign out of Google Cloud Sync and return to on-device storage. Your cloud-synced records remain safe in Firebase.</string>
+    <string name="cloud_synced_label">Cloud Synced</string>
+    <string name="local_storage_label">On-Device Storage</string>
+    <string name="local_storage_subtitle">No account required</string>
+    <string name="action_retry">Retry</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_nfc_label">Quick NFC Tag</string>
+    <string name="widget_nfc_description">Jump straight into PawTag NFC tagging mode from your home screen.</string>
+    <string name="widget_nfc_brand_overline">PAWTAG</string>
+    <string name="widget_nfc_title">NFC Tagging</string>
+    <string name="widget_nfc_subtitle">Tap to scan or tag a badge</string>
+    <string name="widget_nfc_cta">Tag</string>
+    <string name="widget_nfc_content_desc">Open PawTag NFC Tagging mode</string>
+    <string name="widget_card_title">Home Screen Widget</string>
+    <string name="widget_card_desc">Add a 1-tap widget to your home screen to jump straight into NFC tagging mode.</string>
+    <string name="action_add_home_widget">Add to Home Screen</string>
+
+    <!-- Material You & Appearance -->
+    <string name="appearance_title">Appearance &amp; Material You</string>
+    <string name="appearance_open_desc">Customize Material You theme</string>
+    <string name="appearance_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="appearance_dynamic_color_desc">Adapt app colors automatically from your Android wallpaper.</string>
+    <string name="appearance_dynamic_color_unsupported">Requires Android 12 or newer. Using the PawTag signature palette on this device.</string>
+    <string name="appearance_theme_mode_label">Theme</string>
+    <string name="appearance_theme_system">System</string>
+    <string name="appearance_theme_light">Light</string>
+    <string name="appearance_theme_dark">Dark</string>
+    <string name="appearance_palette_preview">Active Palette</string>
+    <string name="action_done">Done</string>
+</resources>
